@@ -10,13 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--blue:#005aff;--blue-d:#0047cc;--tint:#eef4ff;--line:#d3e2ff;--tx:#0a1a3c;--mut:#566a92;color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--blue)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#fff}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#fff;color:var(--tx);font:14px/1.45 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.top{background:var(--blue);color:#fff;padding:20px 16px 22px}
-.top>*{max-width:1100px;margin-left:auto;margin-right:auto}
-.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
-.top p{margin:4px auto 0;opacity:.85}
 .wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.left{position:sticky;top:12px}}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 14px rgba(0,90,255,.08)}
@@ -50,7 +46,6 @@ button.on{background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
-<div class="top"><h1>Сердце-загрузка</h1><p>Настройка бесшовной анимации загрузки</p></div>
 <div class="wrap">
 <div class="left card">
   <div class="prev">
@@ -99,8 +94,8 @@ const GROUPS=[
 ];
 const FIXED={pbg:'blue',fps:60,dir:'out',sdir:'out',bg:false};
 const PRESETS={
- 'Пульс':{bOff:1.25,bWaves:2,bMin:20,bMax:80,sCycle:1.5,sWaves:2,sSpread:0.7,sOff:1.2,sMin:70,sMax:105,hCycle:1.5,hStart:1.7,hMin:85,hMax:110,lens:30},
  'Спокойное':{sCycle:1.4,sSpread:0.8,hMin:95,hMax:103,hCycle:1.8},
+ 'Пульс':{bOff:1.25,bWaves:2,bMin:20,bMax:80,sCycle:1.5,sWaves:2,sSpread:0.7,sOff:1.2,sMin:70,sMax:105,hCycle:1.5,hStart:1.7,hMin:85,hMax:110,lens:30},
  'Загрузка':{},
  'Быстрый':{bWaves:2,sCycle:0.6,sWaves:3,sSpread:0.3,hCycle:0.7},
  'Неоновый импульс':{bMin:8,bMax:100,bWaves:3,sCycle:0.85,sWaves:3,sSpread:0.42,sMin:62,sMax:122,hCycle:0.9,hMin:86,hMax:112,lens:35},
@@ -274,7 +269,7 @@ document.getElementById('dl').onclick=async()=>{
 document.getElementById('cp').onclick=async()=>{
   try{await navigator.clipboard.writeText(data.json);msg('JSON скопирован.');}catch(e){msg('Буфер обмена недоступен. Используйте «Скачать JSON».');}
 };
-setParams(PRESETS['Пульс'],'Пульс');
+setParams(PRESETS['Спокойное'],'Спокойное');
 </script>
 </body>
 </html>
